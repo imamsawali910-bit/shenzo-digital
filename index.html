@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Shenzo Marketplace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#080b18;--panel:#11172b;--panel2:#151d35;--line:rgba(255,255,255,.09);--muted:#9aa6c4;--white:#f6f8ff;--blue:#7c8cff;--cyan:#55d6e8;--pink:#c18bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 40%),radial-gradient(ellipse at 100% 30%,#172e48 0,transparent 35%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.22;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}.ambient-one{width:280px;height:280px;background:#6377ff;top:24%;left:-130px}.ambient-two{width:340px;height:340px;background:#40cde0;right:-170px;top:58%;animation-delay:-5s}@keyframes drift{to{transform:translate3d(45px,-35px,0) scale(1.15)}}.wave-decoration{position:fixed;z-index:-1;left:0;right:0;bottom:-4px;height:125px;opacity:.17;pointer-events:none}.wave-decoration svg{width:100%;height:100%}.wave-decoration path:first-child{fill:#7187ff}.wave-decoration path:last-child{fill:#4dd5e7;opacity:.7}
+button,a{font:inherit}button{cursor:pointer}.shell{width:min(1080px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font:700 22px 'Space Grotesk';letter-spacing:-.8px}.brand span{color:var(--cyan)}.tag{font-size:12px;color:#b6c0da;border:1px solid var(--line);padding:8px 12px;border-radius:30px}
+.screen{display:none;animation:show .35s ease}.screen.active{display:block}@keyframes show{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.hero{min-height:68vh;display:grid;align-content:center;justify-items:center;text-align:center;padding:55px 10px}.hero h1{max-width:900px;text-wrap:balance}.hero p{font-size:15px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font:700 clamp(38px,8vw,70px)/1.02 'Space Grotesk';letter-spacing:-2.8px;margin:18px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a9a0ff,var(--pink));background-clip:text;color:transparent}.hero p{max-width:560px;color:var(--muted);line-height:1.8;margin:0 0 28px}.primary,.secondary,.back{border:0;border-radius:14px;padding:14px 22px;font-weight:800;transition:.2s}.primary{background:linear-gradient(100deg,#7c8cff,#8b75ef);color:white;box-shadow:0 10px 30px #6878ff35}.primary:hover,.secondary:hover{transform:translateY(-2px)}.secondary{background:#202b49;color:white;border:1px solid var(--line)}.back{background:transparent;color:#b8c4e2;padding:10px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 20px}.section-head h2{font:700 30px 'Space Grotesk';margin:7px 0}.section-head p{color:var(--muted);margin:0;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:25px}.product{background:linear-gradient(145deg,#17213c,#10162a);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left;color:white;min-height:165px;display:flex;flex-direction:column;gap:12px;transition:.2s}.product:hover{border-color:#8b9aff;transform:translateY(-3px);background:#1a2543}.product .emoji{font-size:27px}.product strong{font:700 18px 'Space Grotesk'}.product small{color:var(--muted);line-height:1.5}.arrow{margin-top:auto;color:var(--cyan);font-weight:800}.panel{max-width:760px;margin:32px auto 70px;background:linear-gradient(145deg,#151e37,#0f1528);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,36px);box-shadow:0 25px 70px #0004}.panel h2{font:700 29px 'Space Grotesk';margin:10px 0}.muted{color:var(--muted);line-height:1.7}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}.choice{border:1px solid var(--line);background:#1a2541;color:white;padding:17px;border-radius:15px;text-align:left;font-weight:700}.choice:hover{border-color:var(--cyan);background:#202e50}.choice small{display:block;color:var(--muted);font-weight:400;margin-top:5px}.field{width:100%;background:#0b1122;color:white;border:1px solid var(--line);padding:14px;border-radius:12px;margin:8px 0 18px}.label{display:block;color:#c9d3eb;font-weight:700;font-size:13px;margin-top:18px}.price{font-size:25px;font-weight:800;color:var(--cyan);margin:10px 0 22px}.destinations{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}.destinations h3{font:700 16px 'Space Grotesk';margin:0 0 6px}.dest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.dest{display:flex;align-items:center;gap:10px;text-decoration:none;color:white;background:#202b49;border:1px solid var(--line);padding:13px;border-radius:13px;font-weight:700;font-size:14px}.dest:hover{border-color:var(--cyan)}.dest span{font-size:20px}.notice{background:#2a2335;border:1px solid #6c4b75;color:#e6d8f3;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;margin-top:15px}.float-note{position:fixed;right:22px;bottom:22px;z-index:5;width:58px;height:58px;border-radius:20px;background:linear-gradient(145deg,#202d52,#111a31);border:1px solid #8395ff55;box-shadow:0 10px 35px #0007,0 0 25px #7c8cff22;display:flex;align-items:center;justify-content:center;gap:3px;transform:rotate(-7deg)}.float-note span{width:3px;border-radius:4px;background:linear-gradient(#65d8e8,#a28aff);animation:equalize 1.2s ease-in-out infinite alternate}.float-note span:nth-child(1){height:12px}.float-note span:nth-child(2){height:22px;animation-delay:-.4s}.float-note span:nth-child(3){height:16px;animation-delay:-.8s}.float-note span:nth-child(4){height:25px;animation-delay:-.2s}.float-note span:nth-child(5){height:10px;animation-delay:-.6s}.float-note i{position:absolute;right:7px;top:4px;color:#d5c5ff;font-size:10px;font-style:normal}@keyframes equalize{to{transform:scaleY(.35);opacity:.6}}footer{text-align:center;color:#73809e;font-size:12px;padding:28px 0 95px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.choices{grid-template-columns:1fr}.panel{margin:20px auto 60px}.tag{font-size:10px}.product{min-height:150px;padding:16px}.hero h1{letter-spacing:-1.8px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.dest-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="wave-decoration" aria-hidden="true"><svg viewBox="0 0 1440 180" preserveAspectRatio="none"><path d="M0,90 C180,150 300,15 480,70 C660,125 780,165 960,85 C1140,5 1280,45 1440,100 L1440,180 L0,180 Z"></path><path d="M0,115 C210,45 330,160 540,105 C750,50 870,25 1080,95 C1290,165 1350,100 1440,75 L1440,180 L0,180 Z"></path></svg></div>
+<div class="shell">
+<header class="top"><div class="brand">SHENZO<span>.</span></div><div class="tag">MARKETPLACE · SIMPLE & FAST</div></header>
+
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO SHENZO MARKETPLACE</div>
+  <h1>Temukan yang kamu cari.<br><span>Mulai dari Shenzo.</span></h1>
+  <p>Selamat datang di Shenzo Marketplace — tempat praktis untuk menemukan produk digital dan layanan pilihan. Jelajahi katalog, pilih kebutuhanmu, lalu lanjutkan pemesanan dengan mudah.</p>
+  <button class="primary" onclick="showScreen('catalog')">Masuk ke Marketplace&nbsp; →</button>
+ </div>
+</section>
+
+<section id="catalog" class="screen">
+ <button class="back" onclick="showScreen('home')">← Kembali ke beranda</button>
+ <div class="section-head"><div><div class="eyebrow">PILIH KEBUTUHANMU</div><h2>Daftar Produk</h2><p>Pilih salah satu produk untuk melihat pilihan yang tersedia.</p></div></div>
+ <div class="grid" id="productGrid"></div>
+</section>
+
+<section id="detail" class="screen">
+ <button class="back" onclick="showScreen('catalog')">← Kembali ke produk</button>
+ <div class="panel">
+  <div class="eyebrow">DETAIL PRODUK</div><h2 id="detailTitle">Produk</h2><p class="muted" id="detailDesc"></p>
+  <div id="selectionArea"></div>
+  <div id="orderSummary" hidden>
+   <div class="label">RINGKASAN PILIHAN</div><p id="summaryText" class="muted"></p>
+   <div class="price" id="priceText"></div>
+   <div class="destinations">
+    <h3>Lanjutkan melalui platform pilihanmu</h3>
+    <p class="muted" style="font-size:13px;margin:5px 0">Pesanmu akan disiapkan sesuai produk dan pilihan yang kamu tentukan.</p>
+    <div class="dest-grid" id="destGrid"></div>
+   </div>
+   <div class="notice" id="safeNotice" hidden>Catatan: Layanan hanya untuk pengujian yang sah dan dilakukan dengan izin pemilik akun/perangkat. Tidak untuk mengganggu, mengambil alih, atau merusak akun maupun perangkat orang lain.</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© 2026 Shenzo Marketplace · Terima kasih sudah berkunjung.</footer>
+</div>
+
+<div class="float-note" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i>✦</i></div>
+
+<script>
+const WA='6288230161093';
+const TELE='https://t.me/alwayshenzo';
+const WACH='https://whatsapp.com/channel/0029VbEzsIbCsU9Xdwbopo0E';
+const TELECH='https://t.me/+eXwJ9oQyHF81OGNl';
+
+const products=[
+ {id:'jb',name:'JB Akun ML / FF',icon:'🎮',desc:'Cari akun Mobile Legends atau Free Fire, atau tawarkan akun milikmu.',type:'jb'},
+ {id:'ft',name:'FT CS',icon:'🧾',desc:'Pilih paket FT CS sesuai nominal yang kamu butuhkan.',type:'ft'},
+ {id:'nokos',name:'Nokos WhatsApp',icon:'📱',desc:'Pilih nomor Indonesia atau nomor dari negara lain.',type:'nokos'},
+ {id:'sewa',name:'Sewa WhatsApp',icon:'💬',desc:'Tanyakan ketersediaan dan detail layanan sewa WhatsApp.',type:'direct'},
+ {id:'suntik',name:'Suntik Sosmed',icon:'🚀',desc:'Pilih jenis layanan sosial media yang ingin kamu tanyakan.',type:'suntik'},
+ {id:'bug',name:'APK Bug WhatsApp / Jasa Bug',icon:'🧩',desc:'Pilih kategori APK bug atau jasa bug untuk menanyakan detail layanan.',type:'bug'},
+ {id:'web',name:'Website',icon:'🌐',desc:'Pilih jenis website yang ingin kamu pesan atau konsultasikan.',type:'web'}
+];
+let current=null, chosen={}, steps=[];
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function renderProducts(){
+ $('productGrid').innerHTML=products.map(p=>`<button class="product" onclick="openProduct('${p.id}')"><span class="emoji">${p.icon}</span><strong>${p.name}</strong><small>${p.desc}</small><span class="arrow">Lihat pilihan →</span></button>`).join('');
+}
+function openProduct(id){
+ current=products.find(p=>p.id===id);chosen={};$('detailTitle').textContent=current.name;$('detailDesc').textContent=current.desc;
+ $('orderSummary').hidden=true;$('safeNotice').hidden=true;
+ const area=$('selectionArea');
+ if(current.type==='direct'){finish({Pilihan:'Informasi sewa WhatsApp'}); }
+ else if(current.type==='jb') showChoices('Pilih game',['Akun ML (Mobile Legends)','Akun FF (Free Fire)'],v=>{
+   chosen.Game=v.includes('ML')?'Mobile Legends':'Free Fire';
+   const shortName=chosen.Game==='Mobile Legends'?'ML':'FF';
+   showChoices(`Pilih kebutuhan akun ${shortName}`,[
+    `Mau beli akun ${shortName}`,
+    `Mau jual akun ${shortName}`,
+    `Mau cari akun ${shortName}`
+   ],action=>{chosen.Kebutuhan=action;finish(chosen);});
+ });
+ else if(current.type==='ft')showChoices('Pilih nominal FT CS',['FT CS · Rp1.000','FT CS · Rp2.000','FT CS · Rp3.000','FT CS · Rp4.000','FT CS · Rp5.000'],v=>{chosen.Paket=v;finish(chosen,v.split('·')[1].trim());});
+ else if(current.type==='nokos')showChoices('Pilih jenis nomor',['Nokos Indonesia','Nokos luar negeri'],v=>{chosen.Jenis=v;if(v==='Nokos luar negeri')showCountry();else finish(chosen);});
+ else if(current.type==='suntik')showChoices('Pilih layanan',['Followers','Like','Komentar','View'],v=>{chosen.Layanan=v;finish(chosen);});
+ else if(current.type==='bug'){showChoices('Pilih layanan',['APK bug','Jasa bug'],v=>{chosen.Layanan=v;finish(chosen);});}
+ else if(current.type==='web')showChoices('Pilih jenis website',['Website nokos','Website suntik','Website sewa WhatsApp'],v=>{chosen.Jenis=v;finish(chosen);});
+ showScreen('detail');
+}
+function showChoices(title,items,callback){
+ const area=$('selectionArea');
+ area.innerHTML=`<div class="label">${title.toUpperCase()}</div><div class="choices">${items.map((x,i)=>`<button class="choice" data-i="${i}">${x}<small>Tekan untuk memilih →</small></button>`).join('')}</div>`;
+ [...area.querySelectorAll('.choice')].forEach((b,i)=>b.addEventListener('click',()=>callback(items[i])));
+}
+function showCountry(){
+ const area=$('selectionArea');
+ area.innerHTML=`<label class="label" for="country">PILIH NEGARA NOKOS</label><select id="country" class="field"><option value="">-- Pilih negara --</option><option>Amerika Serikat</option><option>Inggris</option><option>Malaysia</option><option>Singapura</option><option>Thailand</option><option>Vietnam</option><option>Filipina</option><option>India</option><option>Pakistan</option><option>Negara lainnya</option></select><button class="primary" onclick="selectCountry()">Lanjutkan →</button>`;
+}
+function selectCountry(){const v=$('country').value;if(!v){alert('Pilih negara terlebih dahulu.');return;}chosen.Negara=v;finish(chosen);}
+function finish(data,price='Harga dikonfirmasi via chat'){
+ $('selectionArea').innerHTML='';$('orderSummary').hidden=false;
+ $('summaryText').textContent=Object.entries(data).map(([k,v])=>k+': '+v).join(' · ');
+ $('priceText').textContent=price;
+ $('safeNotice').hidden=current.type!=='bug';
+ renderDestinations(data,price);
+}
+function makeMessage(data,price){
+ const lines=Object.entries(data).map(([k,v])=>`- ${k}: ${v}`).join('\n');
+ return `Halo Shenzo! Saya ingin bertanya tentang ${current.name}.\n\nDetail pesanan:\n${lines}\n\nHarga: ${price}\n\nBoleh minta informasi lebih lanjut?`;
+}
+function renderDestinations(data,price){
+ const message=encodeURIComponent(makeMessage(data,price));
+ const wa=`https://wa.me/${WA}?text=${message}`;
+ const destinations=[
+  ['💬','WhatsApp',wa],
+  ['✈️','Telegram',TELE],
+  ['📢','Saluran WhatsApp',WACH],
+  ['📣','Saluran Telegram',TELECH]
+ ];
+ $('destGrid').innerHTML=destinations.map(([icon,label,url])=>`<a class="dest" href="${url}" target="_blank" rel="noopener"><span>${icon}</span>${label} <span style="margin-left:auto;color:#55d6e8">↗</span></a>`).join('');
+}
+renderProducts();
+// Dekorasi visual bergerak dibuat murni dengan CSS; tidak membutuhkan file musik.
+</script>
+</body>
+</html>
